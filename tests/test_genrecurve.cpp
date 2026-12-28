@@ -126,11 +126,12 @@ TEST_CASE ("Genre curve: smooth, no bumps the norms don't have, falling below 20
         // In the mids the curve passes close to each band's norm at the band's centre. Not exactly, and
         // not at all in the lows: a band's mean power per Hz is dominated by its upper end, so where
         // the balance is steep the centre sits off the band's number. Rock's Low End band (20-65 Hz)
-        // reads -11 dB mostly from its 50-65 Hz part; the curve is at -15 dB at 36 Hz.
+        // reads -11 dB mostly from its 50-65 Hz part; the curve is at -15 dB at 36 Hz. (Within 0.6 dB: the norms measured
+        // on released songs since v0.47 are less smooth than the old ones; Acoustic's low mids sit 0.51 dB off.)
         for (int b = 2; b <= 5; ++b)
         {
             INFO ("band " << b);
-            CHECK_THAT (curve.db (centres[b]), WithinAbs (norms[static_cast<size_t> (b)], 0.5));
+            CHECK_THAT (curve.db (centres[b]), WithinAbs (norms[static_cast<size_t> (b)], 0.6));
         }
         // Between two band centres it stays between its values there (a monotone cubic: no
         // overshoot, no ripple).

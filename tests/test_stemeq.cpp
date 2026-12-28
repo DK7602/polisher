@@ -338,13 +338,14 @@ TEST_CASE ("Auto-Master sets the Tonal EQ for the mix before the user's Stem EQ 
 TEST_CASE ("Stem levels and Auto-Master's vocal suggestion", "[stemeq]")
 {
     // The rule: inside the genre's range -> no move; low -> up (max +3); loud -> down; instrumental -> none.
-    CHECK (suggestVocalMoveDb (-3.0, Genre::trapHipHop) == 0.0);
-    CHECK (suggestVocalMoveDb (-4.4, Genre::trapHipHop) == 0.0);
-    CHECK (suggestVocalMoveDb (-5.0, Genre::trapHipHop) == 2.0);
-    CHECK (suggestVocalMoveDb (-9.0, Genre::trapHipHop) == 3.0);
-    CHECK (suggestVocalMoveDb (0.0, Genre::trapHipHop) == -2.0);
+    // (Trap / Hip-Hop's norm: -6 dB, measured on released rap songs.)
+    CHECK (suggestVocalMoveDb (-6.0, Genre::trapHipHop) == 0.0);
+    CHECK (suggestVocalMoveDb (-7.4, Genre::trapHipHop) == 0.0);
+    CHECK (suggestVocalMoveDb (-8.0, Genre::trapHipHop) == 2.0);
+    CHECK (suggestVocalMoveDb (-12.0, Genre::trapHipHop) == 3.0);
+    CHECK (suggestVocalMoveDb (-3.0, Genre::trapHipHop) == -2.0);
     CHECK (suggestVocalMoveDb (-20.0, Genre::trapHipHop) == 0.0);
-    CHECK (suggestVocalMoveDb (-7.0, Genre::edm) == 0.0);
+    CHECK (suggestVocalMoveDb (-10.5, Genre::edm) == 0.0);
 
     // Measurement: silence hears nothing; music hears every stem at a finite level below the whole.
     for (double v : measureStemLevels (testsig::silence (48000.0, 2, 1.0))) CHECK (v == -100.0);

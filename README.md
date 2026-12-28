@@ -22,7 +22,7 @@ User manual: [docs/manual/polisher-manual.md](docs/manual/polisher-manual.md) (a
 A live copy is kept in Claude Docs (project 3bf99dd7-1111-4be3-884d-d787ae49506c, node 15637893-1eb5): update it
 whenever the manual changes.
 
-## Status — v0.46.0
+## Status — v0.47.0
 
 | Piece | State |
 | --- | --- |
@@ -92,6 +92,7 @@ whenever the manual changes.
 | Beta 33 (v0.45.0, with Voxology 0.71.0 and Mixology 0.41.0): shared RackLink / rack.js: a chain you can reorder (drag a row in the Rack's SIGNAL CHAIN; Change::order, Module::movable / moved). Masterology keeps its mastering order: its Rack refuses a move (Auto-Master's loudness search and the limiter at the end depend on it). Manual (+ Claude Docs copy) | New: tested in the browser preview, not yet in a DAW |
 | Beta 34 (v0.45.1, with Voxology 0.71.1 and Mixology 0.41.1): the user's Beta 33 test. Shared RackLink / rack.js (a moved module lands where it's dropped; BACK fits a smaller Rack; "Mixology's" in the warnings). The Coach after APPLY: closeEnough (AutoMasterController.cpp: 1.5 dB, 0.25 dBTP, 15 % Hz, 25 % ms, 8 points of a %) instead of 2 % of a knob's range | New: tested in the engine and the browser preview, not yet in a DAW |
 | Beta 35 (v0.46.0, with Voxology 0.72.0 and Mixology 0.42.0): shared rack.js / rack.css: GUIDED MIX on the Rack's SESSION page (setup, Analyze Mix, what to fix first, the Coach on each track, then the master through Masterology's Coach). No Masterology code changed. Manual (+ Claude Docs copy) | New: tested in the browser preview, not yet in a DAW |
+| v0.47.0 (with Mixology 0.44.0): Auto-Master's targets measured on released songs. genreTargetCurve: AcousticBrainz releases from 2000 on per Discogs genre, as analyseMix measures them (Mixology's tools/pro/py/make_tables.py); genreVocalLevelDb: measureStemLevels on MoisesDB / MUSDB18 songs with stems (trap / hip-hop -6.0, was -3.0 from the user's own songs). Manual (+ Claude Docs copy): "Where the genre targets come from" | New: engine tests, not yet in a DAW |
 
 ## Validation
 

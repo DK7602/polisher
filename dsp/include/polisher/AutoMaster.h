@@ -22,8 +22,8 @@ const char* genreName (Genre) noexcept;
 double targetLufs (LoudnessTarget) noexcept;
 
 /** Relative tonal balance (dB per EQ band, in the display's 4.5 dB/oct-tilted view) that
-    typical finished masters in a genre sit around. Starting points, to be refined with reference
-    analysis ("Match ref"). */
+    released masters in a genre sit around: the median of thousands of releases from 2000 on, measured
+    as analyseMix() measures a mix (see AutoMaster.cpp). A reference ("Match ref") still wins. */
 std::array<double, kEqBands> genreTargetCurve (Genre) noexcept;
 
 /** The most a song style moves its genre's target curve, per EQ band (dB). */
@@ -38,13 +38,14 @@ std::array<double, kEqBands> styleToneOffsetDb (Genre, const std::string& styleK
 /** genreTargetCurve() moved by the song style (styleToneOffsetDb): what Auto-Master's EQ aims for. */
 std::array<double, kEqBands> styleTargetCurve (Genre, const std::string& styleKey) noexcept;
 
-/** Where the lead vocal usually sits in a genre's masters, as Stem EQ's model hears it (dB relative to
-    the whole mix, loudest section). Trap / Hip-Hop and R&B come from the user's own 13 released songs
-    (median -2.8 dB, middle 60 % -3.8 ... -2.0); the others are starting points (MUSDB pop / rock
-    measures -5.9 dB median). Raw energy shares, not loudness-weighted like the "Model Hears" meter:
-    the norms were measured that way and the songs are not at hand to re-measure them weighted. So
-    the reading still depends on how loud the 808 is (a louder 808 reads the vocal lower); re-derive
-    the norms on the songs before switching measureStemLevels() to StemEQ::takeStemLoudness(). */
+/** Where the vocals sit in a genre's released songs, as Stem EQ's model hears them (dB relative to the
+    whole mix): measureStemLevels() on songs with stems, the median per genre. MoisesDB (240 songs: rap
+    -5.9, pop -6.6, singer-songwriter -6.9, rock -7.4, electronic -10.5) and MUSDB18 (144, mostly rock / pop:
+    -6.4); R&B has no songs with stems yet and borrows rap and pop. Until v0.47 Trap / Hip-Hop and R&B came
+    from the user's own 13 songs (-2.8), about 3 dB louder than released songs. Raw energy shares, not
+    loudness-weighted like the "Model Hears" meter, so the reading still depends on how loud the 808 is
+    (a louder 808 reads the vocal lower); re-measure the songs before switching measureStemLevels() to
+    StemEQ::takeStemLoudness(). */
 double genreVocalLevelDb (Genre) noexcept;
 
 /** Stem EQ vocal move Auto-Master suggests for a measured vocal level (dB as above): 0 when the vocal

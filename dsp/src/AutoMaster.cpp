@@ -36,12 +36,12 @@ double genreVocalLevelDb (Genre g) noexcept
 {
     switch (g)
     {
-        case Genre::trapHipHop: return -3.0;
-        case Genre::rnb:        return -3.0;
-        case Genre::pop:        return -4.5;
-        case Genre::edm:        return -7.0;
-        case Genre::rock:       return -6.0;
-        case Genre::acoustic:   return -4.0;
+        case Genre::trapHipHop: return -6.0;    // MoisesDB rap -5.9
+        case Genre::rnb:        return -6.0;    // no R&B with stems yet: rap and pop
+        case Genre::pop:        return -6.5;    // MoisesDB pop -6.6
+        case Genre::edm:        return -10.5;   // MoisesDB electronic -10.5
+        case Genre::rock:       return -7.0;    // MoisesDB rock -7.4, MUSDB18 (mostly rock / pop) -6.4
+        case Genre::acoustic:   return -7.0;    // MoisesDB singer-songwriter -6.9
     }
     return -4.5;
 }
@@ -70,19 +70,22 @@ double targetLufs (LoudnessTarget t) noexcept
 
 std::array<double, kEqBands> genreTargetCurve (Genre g) noexcept
 {
-    // Measured the same way as analyseMix(): mean power per Hz in each band, plus a 4.5 dB/oct tilt
-    // around 1 kHz. Commercial masters measure roughly flat in this view from ~100 Hz to 4 kHz
-    // (their per-Hz spectrum falls ~5 dB/oct there), fall off faster above 4 kHz, and have a
-    // low cut around 60 Hz (Pestana et al., AES 2013). Genres differ mostly at the extremes.
-    //                    Low End  Bass  LowMid  Mid  UpMid  Pres   Air
+    // Measured the same way as analyseMix() (mean power per Hz in each band, plus a 4.5 dB/oct tilt around 1 kHz,
+    // lined up on bands 2-6) on released masters: AcousticBrainz's analysis of the songs (Essentia Bark bands,
+    // Discogs genre labels, lossless or MP3 >= 160 kbps, releases from 2000 on), the median per genre, corrected by
+    // how far that reading falls from analyseMix() on songs measured both ways (MUSDB18, MoisesDB). Tools and notes:
+    // Mixology's tools/pro (make_tables.py) and claude/RESUME-HERE.md "Pro targets research". Until v0.47 these
+    // came from Pestana et al. (AES 2013) and asked for up to 2.5 dB more bass than released masters have, and 3 - 4 dB
+    // less air in hip-hop, R&B and EDM.
+    //                       Low End  Bass  LowMid  Mid  UpMid  Pres   Air
     switch (g)
     {
-        case Genre::trapHipHop: return { -5.0,  2.0,  0.5,  0.0, -0.5, -2.5, -7.0 };
-        case Genre::rnb:        return { -7.0,  1.8,  0.8,  0.0, -0.6, -2.5, -7.0 };
-        case Genre::pop:        return { -9.0,  1.5,  0.8,  0.0, -0.4, -2.0, -6.5 };
-        case Genre::edm:        return { -6.0,  2.0,  0.3,  0.0, -0.4, -2.0, -6.0 };
-        case Genre::rock:       return { -11.0, 1.0,  1.0,  0.0,  0.0, -2.0, -7.5 };
-        case Genre::acoustic:   return { -13.0, 0.5,  1.2,  0.0, -0.4, -2.5, -8.0 };
+        case Genre::trapHipHop: return {  -4.6,  0.5, -0.2,  0.8,  0.0, -1.0, -3.8 };   // hip hop + trap / crunk
+        case Genre::rnb:        return {  -5.2,  0.0, -0.3,  1.5,  0.1, -1.2, -2.9 };   // R&B, RnB/swing, neo soul
+        case Genre::pop:        return {  -9.2, -1.1,  1.0,  2.0,  0.2, -2.1, -5.0 };   // pop
+        case Genre::edm:        return {  -3.5,  1.7, -0.5,  0.0, -0.6, -0.6, -2.2 };   // electronic dance styles
+        case Genre::rock:       return { -10.0, -1.1, -0.1,  1.2,  1.3, -1.3, -6.3 };   // rock
+        case Genre::acoustic:   return { -11.0, -1.7,  2.3,  2.6,  0.3, -3.6, -8.4 };   // folk, country, jazz / blues
     }
     return {};
 }

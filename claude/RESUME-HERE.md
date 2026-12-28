@@ -10,6 +10,20 @@ Edit" (started 2026-10-15).
 CI: pushes build Windows only (private repo minutes; macOS counts 10x). Mac build on request:
 Actions -> Build & Test -> Run workflow ("Also build macOS" ticked), or ask Claude to trigger it.
 
+## v0.47.0 Targets measured on released songs (2026-12-28, Mixology's "Sonicology continued" thread)
+
+The user: "I need them to Master, mix, and set vox based on pro songs not mine" -> "Yes fix the targets". Full story,
+numbers and tools: Mixology's claude/RESUME-HERE.md "Pro targets research" and tools/pro (make_tables.py prints the
+Masterology curves too).
+- genreTargetCurve (AutoMaster.cpp): AcousticBrainz releases from 2000 on per Discogs genre, as analyseMix measures them
+  (Bark bands -> 7 bands per Hz, corrected by the conversion's bias on MUSDB18 / MoisesDB songs measured both ways).
+  Trap / Hip-Hop {-4.6, 0.5, -0.2, 0.8, 0.0, -1.0, -3.8} (was {-5, 2, 0.5, 0, -0.5, -2.5, -7} from Pestana 2013):
+  the old curves wanted up to 2.5 dB more bass and 3-4 dB less air (hip-hop, R&B, EDM) than released masters.
+- genreVocalLevelDb: measureStemLevels on songs with stems (MoisesDB 240, MUSDB18 144): trap / R&B -6.0 (was -3.0 from
+  the user's 13 songs), pop -6.5, EDM -10.5, rock -7.0, acoustic -7.0. test_stemeq's rule checks moved by -3.
+- test_genrecurve: the curve at a band centre within 0.6 dB of its norm (was 0.5; Acoustic's measured low mids: 0.51).
+- Manual "Where the genre targets come from" + the Claude Docs copy (inserted after "What to expect"; version line).
+
 ## v0.29.6 "Choose Style" instead of "Trap / Hip-Hop" (2026-10-30, thread "Masterology Auto Edit")
 - User (after installing Beta 6, which "opens bigger now"): the style pill defaulted to "Trap / Hip-Hop", which is no longer
   an option in the shared 75-style list: "it should say Choose Style or default to another style".

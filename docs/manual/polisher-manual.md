@@ -1,6 +1,6 @@
 # Masterology User Manual
 
-Version 0.46.0 · November 2026
+Version 0.47.0 · December 2026
 
 Masterology is part of **Sonicology**: Voxology (vocals), Mixology (the mix) and Masterology (mastering), made to work
 together. In your DAW's plug-in list they are all under Sonicology.
@@ -155,6 +155,15 @@ Timeline positions come from Cubase's playhead. If playback **jumps** while it l
 
 Every warning in the report says **Do I need to fix it?** and gives numbered steps. Auto-Master is a starting point: your ears and MATCH make the final call.
 
+### Where the genre targets come from
+
+Since version 0.47.0, what Auto-Master aims for is measured on released songs:
+
+- **Tone** (the Tonal EQ's target and the dotted line on the spectrum): the typical balance of thousands of released masters in your genre, from 2000 on, measured the way Auto-Master measures your mix. They come from AcousticBrainz's analysis of released recordings, sorted by their Discogs genre. Trap / Hip-Hop is hip hop, trap and crunk releases. Acoustic is folk, country and jazz / blues averaged.
+- **Vocal level** (the Stem EQ Vocals suggestion): where the vocals sit in released songs with separate stems (MoisesDB, MUSDB18), heard the way Stem EQ's model hears them. In rap they sit about 6 dB under the whole mix; in pop 6.5, in rock and acoustic songs 7, in electronic songs 10.5. R&B has no songs with stems yet, so it borrows rap's and pop's.
+
+What changed: the older targets came from published averages and, for the vocal, from a handful of unreleased songs. Compared with released songs, they aimed for up to 2.5 dB more bass, 3–4 dB less air in hip-hop, R&B and EDM, and a vocal about 3 dB louder. If you run Auto-Master again on a song you mastered with an earlier version, it may now set a little less bass and a little more air, and suggest turning the vocal down. A reference (Match ref) still overrides the genre target.
+
 ### Match ref: master toward a song you love
 
 Instead of a genre's typical sound, Auto-Master can aim for a **reference**: a released song you want your master to sound like.
@@ -258,7 +267,7 @@ Every band keeps its true shape right up to 20 kHz, at 44.1 and 48 kHz too, so t
 
 Click the button to cycle STEREO → MID → SIDE. The change glides, so it never clicks. Keep Low End and Bass on STEREO or MID: boosting the lows on SIDE makes the bass wide, which costs headroom and collapses on phones (Bass Control's Mono Below undoes it anyway). On a mono track a SIDE band does nothing. Auto-Master sets every band back to STEREO.
 
-On the spectrum, the white line is your mix, the blue curve is the EQ change and the red line is the master after the whole chain. The dotted line (for example **Hip-Hop target**; **Trap target** for a Trap & Drill style) is the tone typical masters in your genre have, the balance Auto-Master's EQ aims for: where the red line sits above it, your master has more of that range than typical (see [The spectrum screen](#the-spectrum-screen)).
+On the spectrum, the white line is your mix, the blue curve is the EQ change and the red line is the master after the whole chain. The dotted line (for example **Hip-Hop target**; **Trap target** for a Trap & Drill style) is the tone released masters in your genre typically have (measured: see [Where the genre targets come from](#where-the-genre-targets-come-from)), the balance Auto-Master's EQ aims for: where the red line sits above it, your master has more of that range than typical (see [The spectrum screen](#the-spectrum-screen)).
 
 ### 03 Stem EQ
 
