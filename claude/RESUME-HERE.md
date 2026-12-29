@@ -870,3 +870,20 @@ A separate UI thread was started (2026-10-03) for UI work on the same branch: pu
 - Masterology 0.46.0 (2026-11-20, Sonicology Beta 35): shared rack.js / rack.css: GUIDED MIX (its last Coach step is the
   master, through Masterology). No Masterology code changed. Manual (+ Claude Docs copy). (Mixology's RESUME-HERE has
   the rest.)
+
+## v0.48.0 (2026-12-29): the "peaks over 0 dBTP before Masterology" note, calm and plain
+- The user (Beta 51, Cubase): screenshot of the red "HEADS UP: Your mix peaks at +0.1 dBTP before Masterology ..." card:
+  "what does this even mean? Why am I having to do this when I have a Mixology, Voxology, Masterology? Why wouldnt
+  Masterology fix that?", then their Stereo Out (inserts Key Compass, Koolaid Man, Mixology, Masterology; meter -1.5):
+  "stereo out says -1.5 how is it needing a fix?". The meter is after Masterology (the master); the note is about the
+  mix before it, which only matters when exporting the unmastered mix.
+- Its NEED started "Not for the master", and the Learn panel's tip() shows a plan in blue only when the answer starts
+  with "No" (/^No\b/), so it showed red. Now: "GOOD TO KNOW: the mix coming into Masterology peaks at X dBTP. That's
+  before Masterology: the meter on {daw:master} shows your master ..." / NEED "No. Your master is fine ..." / STEP
+  Masterology off + {daw:master} fader down ceil(peak + 1) dB before exporting, put both back / STEP Mixology's "Also
+  make room for Masterology" + Auto-Master again. Test: "A mix that peaks over 0 dBTP as it arrives: said calm ...".
+- Not built: a one-click FIX IT (Mixology's Final Output down + Masterology compensating). Input Trim tops out at
+  0 dB, so the master can't stay the same without running Auto-Master again: not worth it for a case that only
+  matters when exporting the unmastered mix.
+- Their Stereo Out's Pre section showed Low-Cut 150 Hz (on or off couldn't be told from the screenshot): asked them
+  to check; on, it would take the bottom out of the whole song (808, kick).

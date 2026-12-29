@@ -1,6 +1,6 @@
 # Masterology User Manual
 
-Version 0.47.0 · December 2026
+Version 0.48.0 · December 2026
 
 Masterology is part of **Sonicology**: Voxology (vocals), Mixology (the mix) and Masterology (mastering), made to work
 together. In your DAW's plug-in list they are all under Sonicology.
@@ -154,6 +154,8 @@ Timeline positions come from Cubase's playhead. If playback **jumps** while it l
 - Loading a preset, or using your DAW's A / B compare or undo while Auto-Master listens or thinks, stops Auto-Master, so it can't overwrite what you loaded.
 
 Every warning in the report says **Do I need to fix it?** and gives numbered steps. Auto-Master is a starting point: your ears and MATCH make the final call.
+
+**GOOD TO KNOW: the mix coming into Masterology peaks at +0.1 dBTP** (a blue box) is about your mix *before* Masterology, not your master. The meter on your master channel (the Stereo Out in Cubase) shows the master, after Masterology, which keeps its peaks under the Ceiling. Nothing to do: it only matters if you export the mix without Masterology (to send the unmastered mix to someone). Then switch Masterology off and pull the master fader down by the dB the box says, or tick **Also make room for Masterology** in Mixology's Auto Mix or Balance (and run Auto-Master again). Before version 0.48.0 this box was red and said HEADS UP.
 
 ### Where the genre targets come from
 

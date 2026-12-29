@@ -2103,12 +2103,16 @@ AutoMasterResult autoMasterAt (const AudioClip& raw, const AutoMasterSettings& s
     }
 
     if (arrivesPeak > 0.0)
-        r.notes.push_back ("HEADS UP: your mix peaks at " + num (arrivesPeak, true) + " dBTP before Masterology. That's fine inside your DAW, "
-                           "but if you export the unmastered mix (for example to send to someone), turn the master fader down so it peaks below "
-                           "\xE2\x88\x92" "1 dB, or the file will clip."
-                           "\nNEED: Not for the master: Masterology handles it. Only before exporting the unmastered mix."
-                           "\nSTEP: Put a gain plug-in (or lower every track fader) before Masterology by about " + num (std::ceil (arrivesPeak + 1.0), false, 0) + " dB."
-                           "\nSTEP: Run Auto-Master again; the master comes out the same.");
+        // v0.48: said calm (an answer that starts with "No" shows blue, not red) and in plain words: the user read their
+        // {daw:master} meter (-1.5, after Masterology) against this number (before it) and couldn't see what was wrong.
+        r.notes.push_back ("GOOD TO KNOW: the mix coming into Masterology peaks at " + num (arrivesPeak, true) + " dBTP. That's before Masterology: "
+                           "the meter on {daw:master} shows your master, after Masterology, which keeps its peaks under its Ceiling. "
+                           "Inside {daw} nothing clips."
+                           "\nNEED: No. Your master is fine. It only matters if you export the mix without Masterology (to send the unmastered "
+                           "mix to someone): that file would clip."
+                           "\nSTEP: Only then: switch Masterology off and pull the {daw:master} fader down " + num (std::ceil (arrivesPeak + 1.0), false, 0)
+                           + " dB before you export. Put both back afterwards."
+                           "\nSTEP: Or let Mixology do it for good: tick \"Also make room for Masterology\" in its Auto Mix or Balance, then run Auto-Master again.");
 
     std::string driveWhy;
     // Drive can't go below 0 dB: when the target needs less than that by more than the landing tolerance,

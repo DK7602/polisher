@@ -677,7 +677,7 @@ TEST_CASE ("The report quotes the mix as it arrives, before the user's Stem EQ, 
         CHECK_THAT (r.capturedLufs, WithinAbs (raw.integratedLufs, 0.01));
         CHECK (r.summary.find ("Your mix measured \xE2\x88\x92" "17.0 LUFS") != std::string::npos);
         CHECK (r.summary.find ("with your Stem EQ moves") != std::string::npos);
-        CHECK_FALSE (hasNote (r, "HEADS UP: your mix peaks"));   // it peaks at -3.6 dBTP as it arrives
+        CHECK_FALSE (hasNote (r, "GOOD TO KNOW: the mix coming into Masterology peaks"));   // it peaks at -3.6 dBTP as it arrives
         CHECK (r.reachedTarget);
     }
     // A hot mix whose Stem boost pushes it past a Stream target: the trim says why.
@@ -694,6 +694,23 @@ TEST_CASE ("The report quotes the mix as it arrives, before the user's Stem EQ, 
     CHECK (trim->why.rfind ("Your mix arrives at \xE2\x88\x92" "12.0 LUFS, and your Stem EQ moves raise it", 0) == 0);
     CHECK (trim->why.find ("Keep Loudness") != std::string::npos);
     CHECK_THAT (r.output.integratedLufs, WithinAbs (-14.0, 0.3));
+}
+
+TEST_CASE ("A mix that peaks over 0 dBTP as it arrives: said calm, the master is fine", "[automaster]")
+{
+    // v0.48: the user read their Stereo Out meter (-1.5, after Masterology) against the red "HEADS UP: your mix peaks at
+    // +0.1 dBTP before Masterology" and couldn't see what needed fixing. Its answer started "Not for the master", which
+    // the Learn panel didn't read as "No", so it showed as a warning.
+    const auto hot = atLufs (testsig::trapLike (48000.0, 12.0), -6.0);
+    const auto r = autoMaster (hot, AutoMasterSettings {});
+    REQUIRE (r.ok);
+    INFO ("arrives " << r.analysis.loudness.truePeakDbtp << " dBTP");
+    REQUIRE (r.analysis.loudness.truePeakDbtp > 0.2);
+    const auto it = std::find_if (r.notes.begin(), r.notes.end(), [] (const auto& n) { return n.rfind ("GOOD TO KNOW: the mix coming into Masterology peaks at", 0) == 0; });
+    REQUIRE (it != r.notes.end());
+    CHECK (it->find ("\nNEED: No. Your master is fine.") != std::string::npos);   // calm (blue) in the Learn panel
+    CHECK (it->find ("the meter on {daw:master} shows your master, after Masterology") != std::string::npos);
+    CHECK (it->find ("Also make room for Masterology") != std::string::npos);
 }
 
 TEST_CASE ("Bass only falls back to Full by the low end's share of the mix, not by how loud the mix arrives", "[automaster][saturation]")
