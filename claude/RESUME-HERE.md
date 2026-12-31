@@ -887,3 +887,16 @@ A separate UI thread was started (2026-10-03) for UI work on the same branch: pu
   matters when exporting the unmastered mix.
 - Their Stereo Out's Pre section showed Low-Cut 150 Hz (on or off couldn't be told from the screenshot): asked them
   to check; on, it would take the bottom out of the whole song (808, kick).
+
+## v0.49.0 (2026-12-31): one plug-in sets the vocal level
+- The user's song: Stem EQ Vocals went 8.5 -> 6 -> 4 on Auto Analyze's TRY IT (takeFresh puts r.stemSuggestion in the
+  fresh values) while Mixology's Auto Mix raised the vocal in the mix (Mixology hears it before the master, quiet):
+  two controllers on one vocal. Also Bass +4 / Other +2 on Stem EQ (theirs). The report's "Vocals try +6.0 dB" was
+  written at +8.5 (a cut) and shown at +4 (looked like a raise): chainValues has no stem ids, so moduleUnchanged("stem")
+  never noticed.
+- AutoMasterSettings::mixologySetsVocal (PluginProcessor: hasHandoff && MixInfo::analysed && placement thisMix ->
+  AutoMasterController::setMixologySetsVocal): no vocal move; Vocals off 0 -> suggestion 0 ("down to 0 dB (from
+  +4.0)"), other stems kept. Otherwise the value reads "down to / up to X dB (from Y)". Report "stemAt" (the knobs
+  heard); app.js stemMovedSinceReport(): no APPLY, the Stem EQ reasons say they were for the old knobs.
+- Tests: test_stemeq.cpp "Auto-Master leaves the vocal level to Mixology right before it". Plug-in files compiled
+  on Linux (PluginProcessor.cpp.o, AutoMasterController.cpp.o). Manual + Claude Docs copy.

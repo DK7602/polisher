@@ -1,6 +1,6 @@
 # Masterology User Manual
 
-Version 0.48.0 · December 2026
+Version 0.49.0 · December 2026
 
 Masterology is part of **Sonicology**: Voxology (vocals), Mixology (the mix) and Masterology (mastering), made to work
 together. In your DAW's plug-in list they are all under Sonicology.
@@ -143,7 +143,9 @@ Timeline positions come from Cubase's playhead. If playback **jumps** while it l
 - If your mix is **already louder than the target** (for example a −8 LUFS beat with Stream −14 picked), it turns the mix down with **Input Trim** before the chain, then sets every module for that level, so the master lands on the target instead of overshooting it.
 - It may stop **short of the target** on purpose. If reaching it would crush the drums past the intensity's limit, it keeps the punch and tells you. On a trap mix at about −17 LUFS in, Loud −9 typically lands near −9.7 LUFS.
 - A module marked **Checked · kept** was measured and needed no change.
-- **Stem EQ** is never changed. If your vocal sits unusually low or loud for the genre, it suggests a Vocals move (up to ±3 dB) with an **APPLY** button. The Tonal EQ comes before Stem EQ, so Auto-Master sets it for your mix without your Stem moves and never EQs them back out; everything after Stem EQ is set for the mix with them.
+- **Stem EQ** is never changed. If your vocal sits unusually low or loud for the genre, it suggests a Vocals move (up to ±3 dB) with an **APPLY** button; the report says where the knob goes and from where, for example *down to +6.0 dB (from +8.5)*. The Tonal EQ comes before Stem EQ, so Auto-Master sets it for your mix without your Stem moves and never EQs them back out; everything after Stem EQ is set for the mix with them.
+- **With Mixology right before Masterology** (since 0.49.0; Mixology on the same channel, its Analyze Mix has heard the mix), Auto-Master suggests no Vocals move at all: Mixology sets the vocal against the music in the mix, and two plug-ins moving the same vocal fight each other (one turns it up while the other turns it down). If the Vocals knob isn't at 0 dB, the report offers it back to 0 (*down to 0 dB (from +4.0)*): apply it, then run Auto Mix or Balance in Mixology. Drums, Bass and Other stay as you set them.
+- If the Stem EQ knobs move after Auto-Master looked at them (your change, or Auto Analyze's TRY IT), the report's Stem EQ part says so and offers nothing: its advice was for the old knobs. Run Auto-Master again for a fresh look.
 - If you change a module after Auto-Master, Learn notes that its reasons no longer describe what you hear.
 - If you finished early and a later part of the song plays more than 2 LU louder than the part it heard, the Maximizer's Learn says **LOUDER THAN WHAT AUTO-MASTER HEARD**: that part is limited harder than planned. Run Auto-Master again and play the whole song.
 - A quick run (finished before 30 seconds) doesn't replace a Tone Steady target learned from more of the song, as long as what it heard matches that tone. If it doesn't (the target came with a preset or from another song), the tone of what it heard replaces it.
@@ -920,7 +922,7 @@ KEEP PLAN or BACK TO YOURS before you save.
 
 **Can a Listen, Solo, MONO or PHONE end up in my export?** Not in a normal (offline) export: Masterology switches them off. They are not saved with the song and switch off when you close Masterology. Only a Realtime Export plays what you hear, so check that the red banner is gone first.
 
-**Will Auto-Master change my Stem EQ?** Never. It may suggest a Vocals move with an APPLY button; you decide.
+**Will Auto-Master change my Stem EQ?** Never. It may suggest a Vocals move with an APPLY button; you decide. With Mixology right before Masterology it leaves the vocal level to Mixology and only offers the Vocals knob back to 0 dB.
 
 **Do I have to play the whole song for Auto-Master?** It's best: it then finds the loudest part by itself and Tone Steady learns your whole song's tone. If you're in a hurry, play the hook or drop and click Auto-Master again after 12 seconds.
 

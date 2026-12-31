@@ -563,6 +563,7 @@ polisher::AutoMasterSettings AutoMasterController::currentSettings() const
         settings.stem.gainDb[static_cast<size_t> (k)] = state.getRawParameterValue (ModuleParams::stemIds[k])->load();
     settings.reference = reference.getProfile();   // Match ref (invalid = none: genre targets)
     settings.styleKey = styleKeyFor (static_cast<int> (settings.genre));
+    settings.mixologySetsVocal = mixologySetsVocal;   // v0.49: the vocal level is Mixology's (right before, analysed)
     return settings;
 }
 
@@ -689,6 +690,13 @@ void AutoMasterController::apply (const polisher::AutoMasterResult& r, const pol
             juce::Array<juce::var> sug;
             for (double g : r.stemSuggestion.gainDb) sug.add (g);
             doc->setProperty ("stemSuggest", sug);
+        }
+        // v0.49: the Stem EQ knobs Auto-Master heard: moved since (by you, or Auto Analyze's "try it"), its Stem EQ
+        // reasons and suggestion no longer apply (the editor says so instead of offering them).
+        {
+            juce::Array<juce::var> at;
+            for (double g : s.stem.gainDb) at.add (s.stem.enabled ? g : 0.0);
+            doc->setProperty ("stemAt", at);
         }
         doc->setProperty ("values", juce::var (values));
         doc->setProperty ("outputLufs", r.output.integratedLufs);

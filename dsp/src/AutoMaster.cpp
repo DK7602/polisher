@@ -2279,7 +2279,28 @@ AutoMasterResult autoMasterAt (const AudioClip& raw, const AutoMasterSettings& s
         const double current = s.stem.enabled ? s.stem.gainDb[kStemVocals] : 0.0;
         const std::string hears = "The model hears your vocal at " + num (vox) + " dB against the whole mix; in " + genre +
                                   " masters it usually sits around " + num (usual) + " dB";
-        if (vox < -15.0)
+        // v0.49: Mixology right before Masterology sets the vocal against the music in the mix. Suggesting Stem EQ moves
+        // on top made two plug-ins steer one vocal (the user's: Auto Mix turned it up in the mix while Stem EQ went
+        // 8.5 -> 6 -> 4 on Auto Analyze's suggestions), so the vocal level is Mixology's, and the Vocals knob goes home.
+        if (s.mixologySetsVocal)
+        {
+            const std::string why = "Mixology sits right before Masterology and sets your vocal against the music in the mix, so I leave the vocal level to it: "
+                                    "two plug-ins moving the same vocal fight each other (one turns it up while the other turns it down). ";
+            if (std::abs (current) >= 0.05)
+            {
+                r.hasStemSuggestion = true;
+                r.stemSuggestion = s.stem;
+                r.stemSuggestion.enabled = true;
+                r.stemSuggestion.gainDb[kStemVocals] = 0.0;
+                reason ("stem", "Vocals", (current > 0.0 ? "down to 0 dB (from " : "up to 0 dB (from ") + num (current, true) + ")",
+                        why + "Your Stem EQ " + (current > 0.0 ? "lifts" : "lowers") + " the vocal " + num (std::abs (current)) + " dB on top of that. "
+                        "Press Apply in Stem EQ's Learn to bring it back to 0 dB, then run Auto Mix (or Balance) in Mixology so the vocal sits where it should "
+                        "in the mix itself, and compare with MATCH.");
+            }
+            else
+                reason ("stem", "Vocals", "kept", why + hears + ".");
+        }
+        else if (vox < -15.0)
             reason ("stem", "Vocals", "kept", "I hardly hear a lead vocal here (an instrumental, or a section without vocals), so there's nothing to suggest.");
         else if (move == 0.0)
             reason ("stem", "Vocals", "kept", hears + ". Yours is right in that range, so no move is needed.");
@@ -2294,10 +2315,11 @@ AutoMasterResult autoMasterAt (const AudioClip& raw, const AutoMasterSettings& s
                 r.stemSuggestion.gainDb.fill (0.0);
             r.stemSuggestion.enabled = true;
             r.stemSuggestion.gainDb[kStemVocals] = to;
-            reason ("stem", "Vocals", "try " + num (to, true) + " dB",
+            // v0.49: where the knob goes, and from where ("try +6.0 dB" read like a raise once the knob had moved).
+            reason ("stem", "Vocals", std::string (to < current ? "down to " : "up to ") + num (to, true) + " dB (from " + num (current, true) + ")",
                     hears + (move > 0 ? ", so yours sits a little low under the beat. " : ", so yours sits louder than usual over the beat. ") +
-                    "This is a suggestion only: Auto-Master never moves Stem EQ. Press Apply in Stem EQ's Learn to try it, then compare with MATCH. "
-                    "Vocal level is taste, so trust your ears over this number.");
+                    "This is a suggestion only: Auto-Master never moves Stem EQ. Press Apply in Stem EQ's Learn to set Vocals to " + num (to, true) +
+                    " dB, then compare with MATCH. Vocal level is taste, so trust your ears over this number.");
         }
     }
 

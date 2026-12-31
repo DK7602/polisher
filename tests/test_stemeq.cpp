@@ -713,3 +713,51 @@ TEST_CASE ("Auto-Master's vocal suggestion starts from 0 dB for the other stems 
         CHECK (on.stemSuggestion.gainDb[kStemBass] == -2.0);
     }
 }
+
+TEST_CASE ("Auto-Master leaves the vocal level to Mixology right before it, and says where the knob goes (v0.49)", "[stemeq][automaster]")
+{
+    // The user's song: Auto Mix in Mixology turned the vocal up in the mix while Stem EQ's Vocals went 8.5 -> 6 -> 4 on
+    // Auto-Master's suggestions: two plug-ins steering one vocal. And "try +6.0 dB", written when Vocals was at +8.5,
+    // read like a raise once the knob was at +4.
+    const double sr = 48000.0;
+    const auto mix = testsig::trapLike (sr, 14.0);   // the model hears its vocal well under the beat
+    auto stemReason = [] (const AutoMasterResult& r) {
+        for (const auto& x : r.reasons) if (x.module == "stem" && x.control == "Vocals") return x;
+        return AutoMasterReason {};
+    };
+
+    SECTION ("on its own: a suggestion that says up to / down to, and from where")
+    {
+        AutoMasterSettings s;
+        s.stem.gainDb = { 1.0, 0.0, 0.0, 0.0 };
+        const auto r = autoMaster (mix, s);
+        REQUIRE (r.ok);
+        REQUIRE (r.hasStemSuggestion);
+        const auto x = stemReason (r);
+        INFO (x.value << " | " << x.why);
+        CHECK (x.value.rfind (r.stemSuggestion.gainDb[kStemVocals] > 1.0 ? "up to " : "down to ", 0) == 0);
+        CHECK (x.value.find ("(from +1.0)") != std::string::npos);
+    }
+    SECTION ("Mixology right before it: no vocal move suggested; a Vocals knob that isn't at 0 is offered back to 0")
+    {
+        AutoMasterSettings s;
+        s.mixologySetsVocal = true;
+        s.stem.gainDb = { 4.0, 0.0, 4.0, 2.0 };
+        const auto r = autoMaster (mix, s);
+        REQUIRE (r.ok);
+        REQUIRE (r.hasStemSuggestion);
+        CHECK (r.stemSuggestion.gainDb[kStemVocals] == 0.0);
+        CHECK (r.stemSuggestion.gainDb[kStemBass] == 4.0);    // the other knobs stay yours
+        CHECK (r.stemSuggestion.gainDb[kStemOther] == 2.0);
+        CHECK (r.chain.stem.gainDb == s.stem.gainDb);         // and Auto-Master itself still moves nothing
+        const auto x = stemReason (r);
+        CHECK (x.value == "down to 0 dB (from +4.0)");
+        CHECK (x.why.find ("Mixology sits right before Masterology") != std::string::npos);
+
+        s.stem.gainDb = { 0.0, 0.0, 0.0, 0.0 };
+        const auto home = autoMaster (mix, s);
+        REQUIRE (home.ok);
+        CHECK_FALSE (home.hasStemSuggestion);                 // (without Mixology this vocal would get a raise)
+        CHECK (stemReason (home).value == "kept");
+    }
+}

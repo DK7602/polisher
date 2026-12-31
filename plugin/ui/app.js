@@ -1807,10 +1807,19 @@ function renderSatLearn(body) {
     body.appendChild(tip("TRY THIS", "Tape, Drive +6 dB, Mix 50 %: a little density you feel more than hear (the Harmonics meter around −35 to −30 dB). If your 808 disappears on phones, try Focus Bass only with Tube instead. Always compare with MATCH on.", true));
 }
 
+// v0.49: the Stem EQ knobs moved since Auto-Master heard them (yours, or Auto Analyze's TRY IT): its Stem EQ reasons and
+// suggestion were worked out for other knobs ("try +6.0 dB" written at +8.5 read like a raise once Vocals was at +4).
+function stemMovedSinceReport() {
+  const at = amReport && amReport.ok && amReport.stemAt;
+  if (!at || at.length !== 4) return false;
+  const on = !!P.stemOn.getValue();
+  return [0, 1, 2, 3].some((k) => Math.abs((on ? stemGainAt(k) : 0) - at[k]) > 0.05);
+}
 // Auto-Master's Stem EQ suggestion (never applied by Auto-Master itself): one click sets the knobs.
 function stemSuggestion() {
   const s = amReport && amReport.ok && amReport.stemSuggest;
   if (!s || s.length !== 4) return null;
+  if (stemMovedSinceReport()) return null;
   const pending = s.some((v, k) => Math.abs(v - stemGainAt(k)) > 0.05) || !P.stemOn.getValue();
   return pending ? s : null;
 }
@@ -3813,7 +3822,11 @@ function prependAmSection(body, module) {
   link.addEventListener("click", () => { learnView = "report"; renderLearn(); });
   frag.appendChild(link);
   frag.appendChild(head("WHY AUTO-MASTER CHOSE THIS"));
-  if (moduleUnchanged(module)) {
+  if (module === "stem" && stemMovedSinceReport()) {
+    const at = amReport.stemAt;
+    const was = [0, 1, 2, 3].filter((k) => Math.abs(at[k]) >= 0.05).map((k) => `${STEMS[k]} ${fmtSigned(at[k])}`).join(", ") || "all at 0 dB";
+    frag.appendChild(para("l-changed", `Auto-Master looked at Stem EQ when it was at ${was}. It has moved since (your change, or Auto Analyze's TRY IT), so that advice no longer fits what you hear. Run Auto-Master again for a fresh look.`));
+  } else if (moduleUnchanged(module)) {
     list.forEach((x) => frag.appendChild(item(x.control, x.value, x.why)));
   } else {
     frag.appendChild(para("l-changed", "You've changed this module since Auto-Master set it, so its reasons no longer describe what you hear. The undo arrow (top) steps back through your changes to Auto-Master's settings."));

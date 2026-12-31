@@ -263,6 +263,10 @@ struct AutoMasterSettings
     Intensity intensity = Intensity::balanced;
     LoudnessTarget target = LoudnessTarget::loud;
     StemEQParams stem;                          // the user's Stem EQ: kept, and heard while deciding
+    /** v0.49: Mixology sits right before Masterology and its Analyze Mix has heard the mix: it sets the vocal against
+        the music there, so Auto-Master doesn't suggest Stem EQ vocal moves (two plug-ins moving one vocal fight), and
+        offers the Vocals knob back to 0 dB when it isn't. */
+    bool mixologySetsVocal = false;
     /** When valid, Auto-Master aims for this song instead of the genre norms: its tone, loudness
         (clamped to kRefMinLufs .. kRefMaxLufs), stereo width and low end. The genre still decides
         what a reference can't show (how much clipping, compression and saturation suit the style). */

@@ -22,7 +22,7 @@ User manual: [docs/manual/polisher-manual.md](docs/manual/polisher-manual.md) (a
 A live copy is kept in Claude Docs (project 3bf99dd7-1111-4be3-884d-d787ae49506c, node 15637893-1eb5): update it
 whenever the manual changes.
 
-## Status — v0.48.0
+## Status — v0.49.0
 
 | Piece | State |
 | --- | --- |
@@ -94,6 +94,7 @@ whenever the manual changes.
 | Beta 35 (v0.46.0, with Voxology 0.72.0 and Mixology 0.42.0): shared rack.js / rack.css: GUIDED MIX on the Rack's SESSION page (setup, Analyze Mix, what to fix first, the Coach on each track, then the master through Masterology's Coach). No Masterology code changed. Manual (+ Claude Docs copy) | New: tested in the browser preview, not yet in a DAW |
 | v0.47.0 (with Mixology 0.44.0): Auto-Master's targets measured on released songs. genreTargetCurve: AcousticBrainz releases from 2000 on per Discogs genre, as analyseMix measures them (Mixology's tools/pro/py/make_tables.py); genreVocalLevelDb: measureStemLevels on MoisesDB / MUSDB18 songs with stems (trap / hip-hop -6.0, was -3.0 from the user's own songs). Manual (+ Claude Docs copy): "Where the genre targets come from" | New: engine tests, not yet in a DAW |
 | v0.48.0: the "mix peaks over 0 dBTP before Masterology" note says it calm and plain: GOOD TO KNOW, NEED starts "No." (the Learn panel shows answers starting "No" in blue; "Not for the master" showed red), says the {daw:master} meter shows the master after Masterology, and the steps are: only when exporting the unmastered mix, Masterology off + master fader down; or Mixology's Make Room. The user read their Stereo Out at -1.5 against the red +0.1 card. Manual (+ Claude Docs copy) | New: engine test; not yet in a DAW |
+| v0.49.0: one plug-in sets the vocal level. AutoMasterSettings.mixologySetsVocal (the processor: hand-off read, MixInfo::analysed, Placement::thisMix): no Stem EQ Vocals move suggested; a Vocals knob off 0 is offered back to 0 ("down to 0 dB (from +4.0)"), other stems kept. The suggestion's value says "down to / up to X dB (from Y)" (it was "try +6.0 dB", written at +8.5 and read as a raise at +4). The report keeps "stemAt" (the knobs it heard); app.js: moved since -> no APPLY, the Stem EQ reasons say so. The user's Stem EQ went 8.5 -> 6 -> 4 on Auto Analyze's TRY IT while Mixology's Auto Mix raised the vocal in the mix. Manual (+ Claude Docs copy) | New: test [stemeq] "leaves the vocal level to Mixology"; plug-in files compiled on Linux |
 
 ## Validation
 

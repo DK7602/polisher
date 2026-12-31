@@ -198,6 +198,8 @@ public:
         listens to the new mix from the start once Mixology is done: Masterology never answers a half-made mix change,
         and never offers an edit for a mix that isn't there any more. */
     void setMixologyChanging (bool changing)   { mixologyChanging = changing; }
+    /** v0.49: Mixology sits right before this Masterology and has analysed the mix: the vocal level is its job. */
+    void setMixologySetsVocal (bool v)         { mixologySetsVocal = v; }
     /** Why it isn't checking right now: "off", "noReport", "busy", "closed", "settings", "mixology", "stopped", "listening",
         "hook" (the part heard isn't at the hook's level), "checking", "cantJudge", or "" (checked; see the edits). */
     juce::String getAutoAnalyzeStatus() const  { return aaPause; }
@@ -291,7 +293,7 @@ private:
     // Auto Analyze (message thread, except watchFlag)
     std::atomic<bool> watchFlag { false };        // the audio thread feeds the listener for Auto Analyze
     std::atomic<bool> aaOn { false };
-    bool editorOpen = false, watching = false, checkRunning = false, hasFresh = false, mixologyChanging = false;
+    bool editorOpen = false, watching = false, checkRunning = false, hasFresh = false, mixologyChanging = false, mixologySetsVocal = false;
     std::uint64_t mixKey = 0, watchMixKey = 0;
     double watchMusicMs = 0.0;                    // when the music last grew
     std::int64_t watchHeard = 0;

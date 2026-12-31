@@ -193,6 +193,10 @@ void PolisherAudioProcessor::updateSuite (std::uint64_t now)
     }
     // Mixology changing the mix right now: Auto Analyze waits and then hears the new mix from the start.
     autoMaster.setMixologyChanging (hasHandoff && (handoff.flags & suite::MixInfo::changing) != 0);
+    // v0.49: Mixology right before this Masterology (the same mix, by its loudness) and its Analyze Mix has heard it: the
+    // vocal against the music is Mixology's to set, so Auto-Master leaves Stem EQ's Vocals alone (or offers it back to 0).
+    autoMaster.setMixologySetsVocal (hasHandoff && (handoff.flags & suite::MixInfo::analysed) != 0
+                                     && placement.get() == suitecheck::Placement::thisMix);
     // The song's style: the newest choice in Voxology, Mixology or Masterology wins (from a moment after joining,
     // so the plug-ins of a project just switched away from have left first).
     bool adopted = false;
